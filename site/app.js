@@ -5,6 +5,8 @@
   const dialog = document.querySelector('#search-dialog');
   const searchTrigger = () => document.querySelector('[data-search]');
   const params = new URLSearchParams(location.search);
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let pageArrival;
   let lang = params.get('lang') === 'en' ? 'en' : 'fr';
 
   const pages = {
@@ -15,7 +17,10 @@
   };
   const collections = { portefeuille: 'companies', equipe: 'people', actualites: 'articles', programmes: 'programs', podcast: 'episodes', partenaires: 'partners', carrieres: 'jobs' };
   const fieldLabels = { sector: ['Secteur', 'Sector'], region: ['Région', 'Region'], stage: ['Stade', 'Stage'], status: ['Statut', 'Status'], city: ['Ville', 'City'], expertise: ['Expertise', 'Expertise'], category: ['Catégorie', 'Category'], season: ['Saison', 'Season'] };
-  const tileColors = ['#e8e8e8', '#f0f0f0', '#dddddd', '#e3e3e3', '#eeeeee', '#dadada'];
+  const tileColors = [
+    ['#dbe6ca', '#234639'], ['#e8d5be', '#5b3a23'], ['#d2ded0', '#2f4d36'],
+    ['#e2dce7', '#4d3e61'], ['#f0d7c6', '#683728'], ['#dce4d1', '#3a5036']
+  ];
   const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 
   const tr = (fr, en) => lang === 'en' ? en : fr;
@@ -24,6 +29,7 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
   const name = item => local(item.name ?? item.title ?? item.city);
   const title = item => escape(name(item));
+  const displayName = item => `<span class="display-name">${title(item)}</span>`;
   const port = (page = '', id = '') => '#/' + [page, id].filter(Boolean).map(encodeURIComponent).join('/');
   const checkout = offer => `checkout.html?${new URLSearchParams({ lang, ...(offer ? { offer } : {}) })}`;
   const date = value => value ? new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {dateStyle:'long', timeZone:'UTC'}).format(new Date(value + 'T12:00:00Z')) : '';
@@ -56,7 +62,7 @@
   const link = (href, copy, css = 'inline-link') => `<a class="${css}" href="${escape(href)}">${escape(copy)} ${arrow}</a>`;
   const brand = () => `<a class="brand" href="#/" aria-label="Sillage Capital · ${tr('Accueil','Home')}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="brand-main">Sillage</span><span class="brand-sub">CAPITAL</span></span></a>`;
   const nav = (key, page) => `<a href="${port(key)}"${page === key ? ' aria-current="page"' : ''}>${label(key)}</a>`;
-  const sections = (page, heading, text = '', back = '') => `<section class="page-intro"><div class="wrap">${back ? link(port(page), back) : ''}<h1>${escape(heading)}</h1>${text ? `<p>${escape(text)}</p>` : ''}</div></section>`;
+  const sections = (page, heading, text = '', back = '') => `<section class="page-intro"><div class="wrap">${back ? link(port(page), back) : ''}<h1${back ? ' class="display-name"' : ''}>${escape(heading)}</h1>${text ? `<p>${escape(text)}</p>` : ''}</div></section>`;
   const block = (html, classes = '') => `<section class="section ${classes}"><div class="wrap">${html}</div></section>`;
   const bodyCopy = item => String(local(item.body)).split(/\n\n+/).filter(Boolean).map(paragraph => `<p>${escape(paragraph)}</p>`).join('');
   const heading = (copy, action = '') => `<div class="section-heading"><h2>${escape(copy)}</h2>${action}</div>`;
@@ -83,13 +89,13 @@
   }
 
   function company(item) {
-    const color = tileColors[Math.max(0, catalog('companies').findIndex(company => company.id === item.id)) % tileColors.length];
-    return `<a class="company-tile" href="${port('portefeuille', item.id)}"><div class="company-art" style="--tile-color:${color}" aria-hidden="true"><span class="tile-wordmark"><span class="company-symbol">${escape(({N:'⟋', M:'◈', T:'✳', K:'◬', S:'◒', L:'◫'})[item.symbol] || '◊')}</span>${title(item)}</span></div><div class="tile-copy"><div class="tile-name">${title(item)} ${arrow}</div><p>${escape(local(item.sector))} · ${escape(local(item.stage))}</p><p>${escape(local(item.summary))}</p></div></a>`;
+    const [surface, ink] = tileColors[Math.max(0, catalog('companies').findIndex(company => company.id === item.id)) % tileColors.length];
+    return `<a class="company-tile" href="${port('portefeuille', item.id)}" style="--tile-color:${surface};--tile-ink:${ink}"><div class="company-art" aria-hidden="true"><span class="tile-wordmark"><span class="company-symbol">${escape(({N:'⟋', M:'◈', T:'✳', K:'◬', S:'◒', L:'◫'})[item.symbol] || '◊')}</span>${title(item)}</span></div><div class="tile-copy"><div class="tile-name">${displayName(item)} ${arrow}</div><p>${escape(local(item.sector))} · ${escape(local(item.stage))}</p><p>${escape(local(item.summary))}</p></div></a>`;
   }
 
   function story(item, featured = false) {
     const articleUrl = port('actualites', item.id);
-    return `<a href="${articleUrl}" class="${featured ? 'feature-story' : 'story'}">${featured ? '<img src="assets/terrain.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">' : ''}<p class="kicker">${escape(local(item.category))} · ${escape(date(item.date))}</p><h3>${title(item)} ${arrow}</h3>${featured ? `<p>${escape(local(item.summary))}</p>` : ''}</a>`;
+    return `<a href="${articleUrl}" class="${featured ? 'feature-story' : 'story'}">${featured ? '<img src="assets/terrain.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">' : ''}<p class="kicker">${escape(local(item.category))} · ${escape(date(item.date))}</p><h3>${displayName(item)} ${arrow}</h3>${featured ? `<p>${escape(local(item.summary))}</p>` : ''}</a>`;
   }
 
   function home() {
@@ -125,7 +131,7 @@
 
   function person(item) {
     const initials = name(item).trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('');
-    return `<a class="person-card" href="${port('equipe', item.id)}"><div class="person-art" aria-hidden="true">${escape(initials)}</div><h3>${title(item)} ${arrow}</h3><p>${escape(local(item.role))} · ${escape(item.city)}</p><p class="muted">${escape(local(item.expertise))}</p></a>`;
+    return `<a class="person-card" href="${port('equipe', item.id)}"><div class="person-art" aria-hidden="true">${escape(initials)}</div><h3>${displayName(item)} ${arrow}</h3><p>${escape(local(item.role))} · ${escape(item.city)}</p><p class="muted">${escape(local(item.expertise))}</p></a>`;
   }
 
   function resultCount(count) {
@@ -153,11 +159,11 @@
 
   function standardCard(page, item) {
     const meta = local(item.category) || item.city || (item.deadline ? date(item.deadline) : '');
-    return `<article class="listing-card">${meta ? `<p class="kicker muted">${escape(meta)}</p>` : ''}<h3>${title(item)}</h3><p>${escape(local(item.summary))}</p>${link(port(page, item.id), tr('Voir la fiche','View details'))}</article>`;
+    return `<article class="listing-card">${meta ? `<p class="kicker muted">${escape(meta)}</p>` : ''}<h3>${displayName(item)}</h3><p>${escape(local(item.summary))}</p>${link(port(page, item.id), tr('Voir la fiche','View details'))}</article>`;
   }
 
   function episode(item) {
-    return `<article class="listing-card"><p class="kicker muted">${tr('Saison','Season')} ${item.season} · ${tr('Épisode','Episode')} ${item.number}</p><h3>${title(item)}</h3><p>${escape(local(item.summary))}</p><audio controls preload="none" src="assets/${escape(item.id)}-${lang}.wav" aria-label="${tr('Écouter l’extrait','Listen to the excerpt')} · ${title(item)}"></audio><details><summary class="details-summary">${tr('Transcription de l’extrait','Excerpt transcript')}</summary><p>${escape(local(item.script))}</p></details>${link(port('podcast', item.id), tr('Voir l’épisode','View episode'))}</article>`;
+    return `<article class="listing-card"><p class="kicker muted">${tr('Saison','Season')} ${item.season} · ${tr('Épisode','Episode')} ${item.number}</p><h3>${displayName(item)}</h3><p>${escape(local(item.summary))}</p><audio controls preload="none" src="assets/${escape(item.id)}-${lang}.wav" aria-label="${tr('Écouter l’extrait','Listen to the excerpt')} · ${title(item)}"></audio><details><summary class="details-summary">${tr('Transcription de l’extrait','Excerpt transcript')}</summary><p>${escape(local(item.script))}</p></details>${link(port('podcast', item.id), tr('Voir l’épisode','View episode'))}</article>`;
   }
 
   function form(kind, item = '') {
@@ -178,7 +184,7 @@
 
   function contact(id) {
     return sections('contact', id === 'presse' ? tr('Contact presse','Press enquiries') : tr('Parlons de votre projet','Tell us about your project'), tr('Présentez-nous votre équipe, ce que vous développez et le stade de votre projet.','Tell us about your team, what you are building and your stage.')) +
-      block(`<div class="thesis-grid">${form(id === 'presse' ? 'presse' : 'contact')}<div class="stack"><h2>${tr('Nos bureaux','Our offices')}</h2><div class="office-grid">${catalog('offices').map(office => `<article class="office-card"><span class="marker" aria-hidden="true"></span><h3>${escape(office.city)}</h3><p>${escape(local(office.region))}</p>${link(`https://www.openstreetmap.org/?mlat=${office.coordinates.lat}&mlon=${office.coordinates.lng}#map=12/${office.coordinates.lat}/${office.coordinates.lng}`, tr('Carte de la ville','City map'))}</article>`).join('')}</div><p class="muted">${tr('Les cartes donnent un repère par ville. Les adresses de bureau restent à confirmer.','Maps show the city centres. Office addresses are to be confirmed.')}</p>${id === 'presse' ? link(port('contact'), tr('Contact général','General enquiries')) : link(port('contact','presse'), tr('Contact presse','Press enquiries'))}</div></div>`, 'section-tight');
+      block(`<div class="thesis-grid">${form(id === 'presse' ? 'presse' : 'contact')}<div class="stack"><h2>${tr('Nos bureaux','Our offices')}</h2><div class="office-grid">${catalog('offices').map(office => `<article class="office-card"><span class="marker" aria-hidden="true"></span><h3 class="display-name">${escape(office.city)}</h3><p>${escape(local(office.region))}</p>${link(`https://www.openstreetmap.org/?mlat=${office.coordinates.lat}&mlon=${office.coordinates.lng}#map=12/${office.coordinates.lat}/${office.coordinates.lng}`, tr('Carte de la ville','City map'))}</article>`).join('')}</div><p class="muted">${tr('Les cartes donnent un repère par ville. Les adresses de bureau restent à confirmer.','Maps show the city centres. Office addresses are to be confirmed.')}</p>${id === 'presse' ? link(port('contact'), tr('Contact général','General enquiries')) : link(port('contact','presse'), tr('Contact presse','Press enquiries'))}</div></div>`, 'section-tight');
   }
 
   function legal() {
@@ -245,11 +251,12 @@
       const q = input.value.trim();
       const found = q ? Object.entries(collections).flatMap(([page, key]) => catalog(key).filter(item => matches(item, q)).map(item => [page, item])) : [];
       status.textContent = q ? resultCount(found.length) : tr('Cherchez une entreprise, une personne ou une actualité.','Find a company, a person or a news article.');
-      results.innerHTML = found.slice(0, 20).map(([page,item]) => `<a href="${port(page,item.id)}">${title(item)} <span class="kicker">${label(page)}</span></a>`).join('');
+      results.innerHTML = found.slice(0, 20).map(([page,item]) => `<a href="${port(page,item.id)}">${displayName(item)} <span class="kicker">${label(page)}</span></a>`).join('');
     };
     dialog.querySelector('form').addEventListener('submit', event => { event.preventDefault(); update(); });
     input.addEventListener('input', update);
     update();
+    dialog.returnValue = '';
     dialog.showModal();
   }
 
@@ -265,6 +272,13 @@
     if (focus) {
       root.focus({ preventScroll: true });
       window.scrollTo(0, 0);
+      pageArrival?.cancel();
+      if (motion.matches && typeof root.animate === 'function') {
+        pageArrival = root.animate(
+          [{ opacity: .46, transform: 'translateY(-13px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 230, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+        );
+      }
     }
   }
 
@@ -277,7 +291,7 @@
     }
     if (target.matches('[data-search]')) searchPage();
     if (target.matches('[data-close]')) dialog.close();
-    if (dialog.contains(target) && target.matches('a')) dialog.close();
+    if (dialog.contains(target) && target.matches('a')) dialog.close('navigate');
     if (target.matches('.mobile-toggle')) {
       const open = target.getAttribute('aria-expanded') === 'true';
       target.setAttribute('aria-expanded', String(!open));
@@ -319,7 +333,9 @@
       dialog.close();
     }
   });
-  dialog.addEventListener('close', () => searchTrigger()?.focus());
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue !== 'navigate') searchTrigger()?.focus();
+  });
   window.addEventListener('hashchange', () => render(true));
   window.addEventListener('pageshow', event => { if (event.persisted) render(); });
   render();

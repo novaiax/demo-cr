@@ -10,6 +10,6 @@ Depuis la racine du dépôt, démarrer un serveur statique avec Python 3.
 
 Ouvrir [la démo](http://127.0.0.1:8782/), [la billetterie](http://127.0.0.1:8782/checkout.html) ou [l’administration](http://127.0.0.1:8782/admin.html).
 
-Les formulaires et paiements sont simulés. Le navigateur conserve les modifications éditoriales et les transactions d’essai. L’administration permet de modifier les entrées existantes, de prévisualiser et de tester la publication. Les enregistrements vocaux sont des extraits de démonstration synthétisés, avec transcription.
+Les formulaires et paiements sont simulés. Le navigateur conserve les modifications éditoriales et les transactions d’essai. L’administration permet de modifier les entrées existantes, de prévisualiser et de tester la publication. Les extraits du podcast sont accompagnés de leur transcription.
 
 Pour un hébergement statique, utiliser le dossier **site** comme racine. Il contient les pages, les données bilingues, les illustrations originales, les extraits audio et les polices sous licence SIL OFL.
