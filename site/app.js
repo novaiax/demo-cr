@@ -15,7 +15,7 @@
   };
   const collections = { portefeuille: 'companies', equipe: 'people', actualites: 'articles', programmes: 'programs', podcast: 'episodes', partenaires: 'partners', carrieres: 'jobs' };
   const fieldLabels = { sector: ['Secteur', 'Sector'], region: ['Région', 'Region'], stage: ['Stade', 'Stage'], status: ['Statut', 'Status'], city: ['Ville', 'City'], expertise: ['Expertise', 'Expertise'], category: ['Catégorie', 'Category'], season: ['Saison', 'Season'] };
-  const tileColors = ['#dbe6ca', '#e8d5be', '#d2ded0', '#e2dce7', '#f0d7c6', '#dce4d1'];
+  const tileColors = ['#e8e8e8', '#f0f0f0', '#dddddd', '#e3e3e3', '#eeeeee', '#dadada'];
   const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 
   const tr = (fr, en) => lang === 'en' ? en : fr;
@@ -103,7 +103,7 @@
       <div class="context-band"><div class="wrap context-inner"><p><span class="context-dot" aria-hidden="true"></span>${tr('Paris · Cotonou','Paris · Cotonou')}</p><p>${tr('Europe & Afrique de l’Ouest','Europe & West Africa')}</p><p>${tr('Du pré-amorçage à la série A','Pre-seed to Series A')}</p></div></div>
       ${block(`<div class="section-heading"><div><p class="kicker">${tr('Derniers investissements','Latest investments')}</p><h2>${tr('Les entreprises que nous accompagnons','The companies we back')}</h2></div>${link(port('portefeuille'), tr('Tout le portefeuille','View portfolio'))}</div><div class="tile-grid">${firms.map(company).join('')}</div>`, 'section-tight')}
       ${stories.length ? block(`${heading(tr('Le journal','The journal'), link(port('actualites'), tr('Toutes les actualités','All news')))}<div class="journal-grid">${story(stories[0], true)}<div>${stories.slice(1,3).map(item => story(item)).join('')}${link(port('podcast'), tr('Écouter le podcast','Listen to the podcast'))}</div></div>`, 'section-tight') : ''}
-      ${block(`<div class="thesis-grid"><div><p class="kicker">${tr('Votre projet','Your project')}</p><h2>${tr('Sur quoi travaillez-vous ?', 'What are you building?')}</h2></div><div><p>${tr('Présentez-nous votre équipe et le problème que vous cherchez à résoudre. Vous pouvez nous écrire dès le premier prototype.','Tell us about your team and the problem you want to solve. You can get in touch from your first prototype.')}</p>${link(port('contact'), tr('Présenter votre projet','Tell us about your project'))}</div></div>`, 'ink-section')}
+      ${block(`<div class="thesis-grid"><div><p class="kicker">${tr('Votre projet','Your project')}</p><h2>${tr('Quel est votre projet ?', 'What are you building?')}</h2></div><div><p>${tr('Présentez-nous votre équipe et le problème que vous cherchez à résoudre. Vous pouvez nous écrire dès le premier prototype.','Tell us about your team and the problem you want to solve. You can get in touch from your first prototype.')}</p>${link(port('contact'), tr('Présenter votre projet','Tell us about your project'))}</div></div>`, 'ink-section')}
       ${newsletter()}`;
   }
 

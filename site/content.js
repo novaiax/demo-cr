@@ -9,7 +9,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'En portefeuille', en: 'Active' },
       person: 'alma-sene',
       symbol: 'N',
-      color: '#264139',
+      color: '#353535',
       date: '2026-11-18',
       summary: { fr: 'Un outil de contrôle qualité pour les ateliers de production.', en: 'A quality control tool for manufacturing teams.' },
       body: {
@@ -26,7 +26,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'En portefeuille', en: 'Active' },
       person: 'malo-dossou',
       symbol: 'M',
-      color: '#b18a63',
+      color: '#8a8a8a',
       date: '2026-10-27',
       summary: { fr: 'Des tournées de livraison que les commerces de proximité peuvent mutualiser.', en: 'Shared delivery routes for neighbourhood retailers.' },
       body: {
@@ -43,7 +43,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'En portefeuille', en: 'Active' },
       person: 'ines-marin',
       symbol: 'T',
-      color: '#64765a',
+      color: '#676767',
       date: '2026-10-08',
       summary: { fr: 'Un suivi de la consommation d’énergie conçu pour les bâtiments tertiaires.', en: 'Energy monitoring built for commercial buildings.' },
       body: {
@@ -60,7 +60,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'En portefeuille', en: 'Active' },
       person: 'malo-dossou',
       symbol: 'K',
-      color: '#5d4b68',
+      color: '#5b5b5b',
       date: '2026-09-10',
       summary: { fr: 'Le rapprochement des encaissements pour les PME qui vendent sur plusieurs canaux.', en: 'Payment reconciliation for small businesses that sell through multiple channels.' },
       body: {
@@ -77,7 +77,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'En portefeuille', en: 'Active' },
       person: 'ines-marin',
       symbol: 'S',
-      color: '#a44b39',
+      color: '#636363',
       date: '2026-07-14',
       summary: { fr: 'Des relevés d’eau lisibles pour les exploitations et les coopératives agricoles.', en: 'Clear water-use records for farms and agricultural cooperatives.' },
       body: {
@@ -94,7 +94,7 @@ window.SILLAGE_CONTENT = {
       status: { fr: 'Sortie', en: 'Exited' },
       person: 'alma-sene',
       symbol: 'L',
-      color: '#4d6249',
+      color: '#535353',
       date: '2025-11-04',
       summary: { fr: 'Un espace de travail partagé pour la maintenance des réseaux de magasins.', en: 'A shared workspace for maintenance across retail networks.' },
       body: {

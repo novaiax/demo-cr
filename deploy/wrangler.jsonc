@@ -1,0 +1,18 @@
+{
+  "name": "novaiaweb-demo-cr",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "novaiaweb.com/cr", "zone_name": "novaiaweb.com" },
+    { "pattern": "novaiaweb.com/cr/*", "zone_name": "novaiaweb.com" }
+  ],
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
