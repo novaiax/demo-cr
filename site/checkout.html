@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#132f29">
+  <title>Paiement de démonstration | Sillage Capital</title>
+  <link rel="icon" href="assets/sillage.png">
+  <link rel="stylesheet" href="checkout.css">
+  <script src="content.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Aller au contenu</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" data-home href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">Sillage <span>Capital</span></span></a>
+      <nav class="header-links" aria-label="Navigation" data-label="navigation">
+        <a class="back" data-home href="index.html"><span aria-hidden="true">←</span> <span data-copy="back">Retour au site</span></a>
+        <a class="language" id="language" href="?lang=en" lang="en" hreflang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="shell intro-inner">
+        <p class="mode" data-copy="mode">Mode démonstration</p>
+        <h1 id="page-title" data-copy="heading">Billetterie et inscriptions</h1>
+        <p data-copy="intro">Choisissez une offre et essayez le parcours de paiement. Aucun montant ne sera débité.</p>
+      </div>
+    </section>
+
+    <div class="shell checkout-layout">
+      <form class="checkout-form" id="checkout-form">
+        <fieldset>
+          <legend data-copy="offerLegend">Choisir une offre</legend>
+          <div class="offer-list" id="offer-list"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-copy="methodLegend">Mode de paiement</legend>
+          <p class="field-note" data-copy="methodHelp">Les moyens de paiement présentés ici sont simulés.</p>
+          <div class="method-list" id="method-list"></div>
+        </fieldset>
+
+        <div class="scenario">
+          <label for="scenario" data-copy="scenarioLegend">Résultat à simuler</label>
+          <select id="scenario" name="scenario">
+            <option value="approved" data-copy="successOption">Paiement accepté</option>
+            <option value="declined" data-copy="declineOption">Paiement refusé</option>
+          </select>
+        </div>
+
+        <button class="action" type="submit" id="submit-payment" disabled><span data-copy="pay">Simuler le paiement</span><span aria-hidden="true">↗</span></button>
+        <noscript><p>Activez JavaScript pour essayer le paiement. Enable JavaScript to try checkout.</p></noscript>
+      </form>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" data-copy="summary">Votre commande</h2>
+        <dl>
+          <div class="summary-item"><dt data-copy="offer">Offre</dt><dd id="summary-offer"></dd></div>
+          <div class="summary-item"><dt data-copy="method">Mode de paiement</dt><dd id="summary-method"></dd></div>
+          <div class="summary-item summary-total"><dt data-copy="total">Total simulé</dt><dd id="summary-total"></dd></div>
+        </dl>
+        <p class="summary-note" data-copy="privacy">Cet essai ne demande aucune coordonnée de paiement. L’historique de test reste dans ce navigateur.</p>
+
+        <section class="result" id="result" hidden aria-labelledby="result-title">
+          <h3 id="result-title" tabindex="-1"></h3>
+          <p id="result-detail"></p>
+          <p id="result-reference"></p>
+          <p id="storage-note" class="storage-note" hidden></p>
+          <div class="result-actions">
+            <button type="button" class="text-action" id="download-receipt" data-copy="receipt" hidden>Télécharger le reçu</button>
+            <button type="button" class="text-action" id="refund-payment" data-copy="refund" hidden>Simuler le remboursement</button>
+            <button type="button" class="text-action" id="new-payment" data-copy="again">Nouvel essai</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <span>Sillage Capital</span>
+    <span data-copy="footer">Site de démonstration</span>
+  </footer>
+</body>
+</html>

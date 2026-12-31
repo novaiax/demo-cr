@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#132f29">
+  <title>Administration | Sillage Capital</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="content.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="index.html">Sillage <span>Capital</span></a>
+      <a class="site-link" href="index.html">Voir le site <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">Administration de démonstration</p>
+        <h1>Gestion des contenus</h1>
+      </div>
+      <div class="role-control">
+        <label for="role">Rôle simulé</label>
+        <select id="role" aria-describedby="role-help">
+          <option value="administrator">Administrateur</option>
+          <option value="editor">Éditeur</option>
+          <option value="writer">Rédacteur</option>
+        </select>
+        <p id="role-help">Ce rôle peut publier et consulter les transactions d’essai.</p>
+      </div>
+    </header>
+    <p class="demo-note">Les modifications de cette démo sont conservées dans ce navigateur.</p>
+    <noscript><p>Activez JavaScript pour ouvrir l’administration de démonstration.</p></noscript>
+    <p id="storage-warning" class="warning" hidden>Ce navigateur bloque le stockage local. Les modifications restent visibles dans cet onglet jusqu’à sa fermeture.</p>
+
+    <div class="workspace-grid">
+      <nav class="collections" aria-label="Collections">
+        <h2>Collections</h2>
+        <div id="collection-list"></div>
+        <button id="payments-button" type="button" class="collection-button payments-toggle">Transactions d’essai</button>
+      </nav>
+
+      <section id="items-panel" class="panel records-panel" aria-labelledby="items-heading">
+        <div class="panel-header">
+          <h2 id="items-heading">Actualités</h2>
+          <p id="item-count"></p>
+        </div>
+        <div id="item-list"></div>
+      </section>
+
+      <section id="editor-panel" class="panel editor-panel" aria-labelledby="editor-heading">
+        <div class="panel-header">
+          <h2 id="editor-heading">Modifier le contenu</h2>
+          <span id="editor-status" class="status-tag" hidden></span>
+        </div>
+        <p id="editor-empty" class="empty-note">Sélectionnez un contenu pour l’ouvrir dans l’éditeur.</p>
+        <form id="edit-form" novalidate hidden>
+          <div class="fields">
+            <label id="title-fr-label" for="title-fr">Titre français</label>
+            <input id="title-fr" name="titleFr" required maxlength="200">
+            <label id="title-en-label" for="title-en">Titre anglais</label>
+            <input id="title-en" name="titleEn" lang="en" required maxlength="200">
+          </div>
+          <div class="fields optional-fields" id="summary-fields" hidden>
+            <label for="summary-fr">Résumé français</label>
+            <textarea id="summary-fr" name="summaryFr" rows="2" maxlength="800"></textarea>
+            <label for="summary-en">Résumé anglais</label>
+            <textarea id="summary-en" name="summaryEn" lang="en" rows="2" maxlength="800"></textarea>
+          </div>
+          <div class="fields optional-fields" id="body-fields" hidden>
+            <label for="body-fr">Texte français</label>
+            <textarea id="body-fr" name="bodyFr" rows="4" maxlength="6000"></textarea>
+            <label for="body-en">Texte anglais</label>
+            <textarea id="body-en" name="bodyEn" lang="en" rows="4" maxlength="6000"></textarea>
+          </div>
+          <div class="fields optional-fields" id="price-fields" hidden>
+            <label for="price">Prix en euros</label>
+            <input id="price" name="price" type="number" min="0" max="99999" step="0.01" inputmode="decimal">
+          </div>
+          <div class="fields optional-fields" id="schedule-fields">
+            <label for="schedule">Date et heure de publication</label>
+            <input id="schedule" name="schedule" type="datetime-local" aria-describedby="schedule-help">
+            <small id="schedule-help">Heure locale du navigateur. La vitrine affiche le contenu à partir de cette date.</small>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button button-outline" name="action" value="draft">Enregistrer le brouillon</button>
+            <button type="button" id="preview-button" class="button button-outline">Prévisualiser</button>
+            <button type="submit" id="publish-button" class="button button-primary" name="action" value="published">Publier</button>
+            <button type="submit" id="schedule-button" class="button button-outline" name="action" value="scheduled">Programmer</button>
+          </div>
+        </form>
+        <p id="editor-feedback" class="feedback" aria-live="polite"></p>
+      </section>
+
+      <section id="payments-panel" class="panel payments-panel" aria-labelledby="payments-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="payments-heading">Transactions d’essai</h2>
+            <p>Les paiements simulés depuis ce navigateur apparaissent ici.</p>
+          </div>
+          <button type="button" id="export-button" class="button button-outline" disabled>Exporter en CSV</button>
+        </div>
+        <p id="payment-empty" class="empty-note">Aucune transaction d’essai.</p>
+        <div id="payment-table-wrap" class="table-wrap" tabindex="0" aria-label="Tableau des transactions" hidden>
+          <table>
+            <thead>
+              <tr><th scope="col">Référence</th><th scope="col">Offre</th><th scope="col">Montant</th><th scope="col">Statut</th><th scope="col">Date</th></tr>
+            </thead>
+            <tbody id="payment-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="preview" aria-labelledby="preview-heading">
+    <div class="dialog-header">
+      <h2 id="preview-heading">Aperçu de la publication</h2>
+      <form method="dialog"><button class="button button-outline">Fermer</button></form>
+    </div>
+    <div id="preview-text" class="preview-content"></div>
+  </dialog>
+</body>
+</html>
