@@ -6,7 +6,6 @@
   const searchTrigger = () => document.querySelector('[data-search]');
   const params = new URLSearchParams(location.search);
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  let pageArrival;
   let lang = params.get('lang') === 'en' ? 'en' : 'fr';
 
   const pages = {
@@ -272,9 +271,9 @@
     if (focus) {
       root.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-      pageArrival?.cancel();
+      root.getAnimations?.().forEach(animation => animation.cancel());
       if (motion.matches && typeof root.animate === 'function') {
-        pageArrival = root.animate(
+        root.animate(
           [{ opacity: .46, transform: 'translateY(-13px)' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: 230, easing: 'cubic-bezier(.22, 1, .36, 1)' }
         );

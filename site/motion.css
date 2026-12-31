@@ -1,16 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  body > main { animation: view-arrive 230ms cubic-bezier(.22, 1, .36, 1); }
 
-  ::view-transition-old(root) {
-    animation: view-leave 105ms ease-out both;
-  }
-  ::view-transition-new(root) {
-    animation: view-arrive 230ms cubic-bezier(.22, 1, .36, 1) both;
-  }
-
-  @keyframes view-leave {
-    to { opacity: 0; transform: translateY(7px); }
-  }
   @keyframes view-arrive {
     from { opacity: .45; transform: translateY(-12px); }
     to { opacity: 1; transform: none; }
