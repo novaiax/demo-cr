@@ -6,6 +6,23 @@
   const searchTrigger = () => document.querySelector('[data-search]');
   const params = new URLSearchParams(location.search);
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const scrollTargets = '.section > .wrap > :not(.tile-grid, .listing, .journal-grid), .tile-grid > *, .listing > *, .office-grid > *, .journal-grid .story, .feature-story img';
+  const scrollObserver = typeof window.IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries, observer) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          const reveal = () => {
+            if (motion.matches && target.isConnected) target.classList.add('scroll-arrival');
+          };
+          if (target instanceof HTMLImageElement && !target.complete) {
+            target.addEventListener('load', reveal, { once: true });
+          } else {
+            reveal();
+          }
+        }
+      }, { rootMargin: '0px 0px 4px' })
+    : null;
   let lang = params.get('lang') === 'en' ? 'en' : 'fr';
 
   const pages = {
@@ -137,6 +154,14 @@
     return lang === 'fr' ? `${count} résultat${count === 1 ? '' : 's'}` : `${count} result${count === 1 ? '' : 's'}`;
   }
 
+  function observeScrollContent(container = root) {
+    if (!motion.matches || !scrollObserver) return;
+    const viewportBottom = document.documentElement.clientHeight + 8;
+    const belowViewport = Array.from(container.querySelectorAll(scrollTargets))
+      .filter(element => element.getBoundingClientRect().top > viewportBottom);
+    for (const element of belowViewport) scrollObserver.observe(element);
+  }
+
   function directory(page, fields, intro, template, gridClass = 'tile-grid') {
     const records = catalog(collections[page]);
     const options = field => [...new Set(records.map(item => local(item[field])))].filter(Boolean).sort((a,b) => String(a).localeCompare(String(b), lang, { numeric: true }));
@@ -144,11 +169,14 @@
     const rows = `<form class="filters" data-directory style="--filter-count:${fields.length}"><label class="field">${tr('Rechercher', 'Search')}<input name="q" type="search" placeholder="${tr('Nom ou mot-clé','Name or keyword')}" autocomplete="off"></label>${fields.map(filter).join('')}</form><div class="filter-summary"><p role="status" id="result-count">${resultCount(records.length)}</p><button class="text-button" type="button" data-reset>${tr('Effacer les filtres','Clear filters')}</button></div><div class="${gridClass}" id="directory-results">${records.map(template).join('')}</div>`;
     return { html: sections(page, label(page), intro) + block(rows, 'section-tight'), init: () => {
       const form = root.querySelector('[data-directory]');
+      const results = root.querySelector('#directory-results');
       const refresh = () => {
         const values = new FormData(form);
         const result = records.filter(record => matches(record, values.get('q')) && fields.every(field => !values.get(field) || String(local(record[field])) === values.get(field)));
         root.querySelector('#result-count').textContent = resultCount(result.length);
-        root.querySelector('#directory-results').innerHTML = result.length ? result.map(template).join('') : `<p class="empty">${tr('Aucun résultat. Essayez un autre mot-clé ou effacez les filtres.','No results. Try another word or clear the filters.')}</p>`;
+        for (const card of results.children) scrollObserver?.unobserve(card);
+        results.innerHTML = result.length ? result.map(template).join('') : `<p class="empty">${tr('Aucun résultat. Essayez un autre mot-clé ou effacez les filtres.','No results. Try another word or clear the filters.')}</p>`;
+        observeScrollContent(results);
       };
       form.addEventListener('input', refresh);
       form.addEventListener('submit', event => { event.preventDefault(); refresh(); });
@@ -260,6 +288,7 @@
   }
 
   function render(focus = false) {
+    scrollObserver?.disconnect();
     const [page, id] = route();
     document.documentElement.lang = lang;
     layout(page);
@@ -279,6 +308,7 @@
         );
       }
     }
+    observeScrollContent();
   }
 
   document.addEventListener('click', async event => {
